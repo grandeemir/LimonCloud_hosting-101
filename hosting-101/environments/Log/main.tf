@@ -59,6 +59,7 @@ resource "aws_s3_bucket_public_access_block" "config_bucket" {
 }
 
 data "aws_iam_policy_document" "config_bucket_policy" {
+  # 1. HTTP (şifresiz) erişimleri engelle
   statement {
     sid    = "DenyInsecureTransport"
     effect = "Deny"
@@ -81,6 +82,9 @@ data "aws_iam_policy_document" "config_bucket_policy" {
     }
   }
 
+  # ---------------------------------------------------------------------------
+  # AWS Config İzinleri
+  # ---------------------------------------------------------------------------
   statement {
     sid    = "AWSConfigBucketPermissionsCheck"
     effect = "Allow"
@@ -92,6 +96,12 @@ data "aws_iam_policy_document" "config_bucket_policy" {
 
     actions   = ["s3:GetBucketAcl"]
     resources = [aws_s3_bucket.config_bucket.arn]
+
+    condition {
+      test     = "StringEquals"
+      variable = "aws:SourceAccount"
+      values   = local.config_source_account_ids
+    }
   }
 
   statement {
@@ -103,15 +113,24 @@ data "aws_iam_policy_document" "config_bucket_policy" {
       identifiers = ["config.amazonaws.com"]
     }
 
-    actions   = ["s3:GetBucketLocation"]
+    actions = [
+      "s3:ListBucket",
+      "s3:GetBucketLocation",
+    ]
     resources = [aws_s3_bucket.config_bucket.arn]
+
+    condition {
+      test     = "StringEquals"
+      variable = "aws:SourceAccount"
+      values   = local.config_source_account_ids
+    }
   }
 
   dynamic "statement" {
     for_each = toset(local.config_source_account_ids)
 
     content {
-      sid    = "AWSConfigBucketDelivery_${statement.value}"
+      sid    = "AWSConfigBucketDelivery${statement.value}"
       effect = "Allow"
 
       principals {
@@ -127,6 +146,70 @@ data "aws_iam_policy_document" "config_bucket_policy" {
         variable = "aws:SourceAccount"
         values   = [statement.value]
       }
+    }
+  }
+
+  # ---------------------------------------------------------------------------
+  # AWS CloudTrail İzinleri
+  # ---------------------------------------------------------------------------
+  statement {
+    sid    = "AWSCloudTrailAclCheck"
+    effect = "Allow"
+
+    principals {
+      type        = "Service"
+      identifiers = ["cloudtrail.amazonaws.com"]
+    }
+
+    actions   = ["s3:GetBucketAcl"]
+    resources = [aws_s3_bucket.config_bucket.arn]
+
+    condition {
+      test     = "StringEquals"
+      variable = "aws:SourceAccount"
+      values   = local.config_source_account_ids
+    }
+  }
+
+  dynamic "statement" {
+    for_each = toset(local.config_source_account_ids)
+
+    content {
+      sid    = "AWSCloudTrailWrite${statement.value}"
+      effect = "Allow"
+
+      principals {
+        type        = "Service"
+        identifiers = ["cloudtrail.amazonaws.com"]
+      }
+
+      actions   = ["s3:PutObject"]
+      resources = ["${aws_s3_bucket.config_bucket.arn}/AWSLogs/${statement.value}/*"]
+
+      condition {
+        test     = "StringEquals"
+        variable = "aws:SourceAccount"
+        values   = [statement.value]
+      }
+    }
+  }
+
+  statement {
+    sid    = "AWSCloudTrailOrgWrite"
+    effect = "Allow"
+
+    principals {
+      type        = "Service"
+      identifiers = ["cloudtrail.amazonaws.com"]
+    }
+
+    actions   = ["s3:PutObject"]
+    resources = ["${aws_s3_bucket.config_bucket.arn}/AWSLogs/o-xxxxxxxxxx/*"] # Kendi Organization ID'n
+
+    condition {
+      test     = "StringEquals"
+      variable = "aws:SourceAccount"
+      values   = ["TRAIL_SAHIBI_HESAP_ID"] # Trail'in oluşturulduğu Mgmt veya Security hesap ID'si
     }
   }
 }

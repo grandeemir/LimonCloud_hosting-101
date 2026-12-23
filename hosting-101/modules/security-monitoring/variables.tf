@@ -81,7 +81,6 @@ variable "config_s3_bucket_name" {
 variable "config_s3_key_prefix" {
   description = "Optional S3 key prefix for AWS Config delivery."
   type        = string
-  default     = "aws-config"
 }
 
 variable "config_include_global_resources" {

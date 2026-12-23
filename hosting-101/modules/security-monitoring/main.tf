@@ -97,7 +97,11 @@ data "aws_iam_policy_document" "config_s3" {
 
   statement {
     actions   = ["s3:PutObject"]
-    resources = ["arn:${local.partition}:s3:::${var.config_s3_bucket_name}/${var.config_s3_key_prefix}/*"]
+    resources = [
+  var.config_s3_key_prefix == null || var.config_s3_key_prefix == ""
+  ? "arn:${local.partition}:s3:::${var.config_s3_bucket_name}/AWSLogs/*"
+  : "arn:${local.partition}:s3:::${var.config_s3_bucket_name}/${var.config_s3_key_prefix}/*"
+]
 
     condition {
       test     = "StringEquals"
