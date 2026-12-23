@@ -100,3 +100,68 @@ variable "tags" {
   type        = map(string)
   default     = {}
 }
+
+variable "dev_account_id" {
+  description = "AWS account ID for the dev account."
+  type        = string
+}
+
+variable "log_archive_account_id" {
+  description = "AWS account ID for the log archive account."
+  type        = string
+}
+
+variable "prod_account_id" {
+  description = "AWS account ID for the prod account."
+  type        = string
+}
+
+variable "management_account_id" {
+  description = "AWS account ID for the management account."
+  type        = string
+}
+
+variable "email_endpoints" {
+  description = "List of email addresses to receive security alerts."
+  type        = list(string)
+}
+
+variable "dev_account_email" {
+  description = "Email address for the dev account."
+  type        = string
+}
+
+variable "log_archive_account_email" {
+  description = "Email address for the log archive account."
+  type        = string
+}
+
+variable "prod_account_email" {
+  description = "Email address for the prod account."
+  type        = string
+}
+
+variable "management_account_email" {
+  description = "Email address for the management account."
+  type        = string
+}
+
+variable "enable_cloudtrail" {
+  description = "Enable AWS CloudTrail for organization-wide logging."
+  type        = bool
+}
+
+variable "cloudtrail_s3_key_prefix" {
+  description = "S3 bucket name for AWS CloudTrail logs (required when enable_cloudtrail is true)."
+  type        = string
+}
+
+variable "cloudtrail_s3_bucket_name" {
+  description = "S3 bucket name for AWS CloudTrail logs (required when enable_cloudtrail is true)."
+  type        = string
+}
+
+variable "cloudtrail_is_organization_trail" {
+  description = "Indicates if the CloudTrail is an organization trail (required when enable_cloudtrail is true)."
+  type        = bool
+}

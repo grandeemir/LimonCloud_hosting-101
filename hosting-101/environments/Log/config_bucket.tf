@@ -100,7 +100,7 @@ data "aws_iam_policy_document" "config_bucket_policy" {
     condition {
       test     = "StringEquals"
       variable = "aws:SourceAccount"
-      values   = local.config_source_account_ids
+      values   = var.config_source_account_ids
     }
   }
 
@@ -122,12 +122,12 @@ data "aws_iam_policy_document" "config_bucket_policy" {
     condition {
       test     = "StringEquals"
       variable = "aws:SourceAccount"
-      values   = local.config_source_account_ids
+      values   = var.config_source_account_ids
     }
   }
 
   dynamic "statement" {
-    for_each = toset(local.config_source_account_ids)
+    for_each = toset(var.config_source_account_ids)
 
     content {
       sid    = "AWSConfigBucketDelivery${statement.value}"
@@ -148,71 +148,8 @@ data "aws_iam_policy_document" "config_bucket_policy" {
       }
     }
   }
-
-  # ---------------------------------------------------------------------------
-  # AWS CloudTrail İzinleri
-  # ---------------------------------------------------------------------------
-  statement {
-    sid    = "AWSCloudTrailAclCheck"
-    effect = "Allow"
-
-    principals {
-      type        = "Service"
-      identifiers = ["cloudtrail.amazonaws.com"]
-    }
-
-    actions   = ["s3:GetBucketAcl"]
-    resources = [aws_s3_bucket.config_bucket.arn]
-
-    condition {
-      test     = "StringEquals"
-      variable = "aws:SourceAccount"
-      values   = local.config_source_account_ids
-    }
-  }
-
-  dynamic "statement" {
-    for_each = toset(local.config_source_account_ids)
-
-    content {
-      sid    = "AWSCloudTrailWrite${statement.value}"
-      effect = "Allow"
-
-      principals {
-        type        = "Service"
-        identifiers = ["cloudtrail.amazonaws.com"]
-      }
-
-      actions   = ["s3:PutObject"]
-      resources = ["${aws_s3_bucket.config_bucket.arn}/AWSLogs/${statement.value}/*"]
-
-      condition {
-        test     = "StringEquals"
-        variable = "aws:SourceAccount"
-        values   = [statement.value]
-      }
-    }
-  }
-
-  statement {
-    sid    = "AWSCloudTrailOrgWrite"
-    effect = "Allow"
-
-    principals {
-      type        = "Service"
-      identifiers = ["cloudtrail.amazonaws.com"]
-    }
-
-    actions   = ["s3:PutObject"]
-    resources = ["${aws_s3_bucket.config_bucket.arn}/AWSLogs/o-xxxxxxxxxx/*"] # Kendi Organization ID'n
-
-    condition {
-      test     = "StringEquals"
-      variable = "aws:SourceAccount"
-      values   = ["TRAIL_SAHIBI_HESAP_ID"] # Trail'in oluşturulduğu Mgmt veya Security hesap ID'si
-    }
-  }
 }
+
 
 resource "aws_s3_bucket_policy" "config_bucket" {
   bucket = aws_s3_bucket.config_bucket.id

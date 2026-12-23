@@ -16,10 +16,5 @@ locals {
 }
 
 locals {
-  # Config logu gönderecek tüm kaynak hesap ID'leri (merkezi log/security hesabı dahil)
-  config_source_account_ids = [
-    "503601774334",
-    "342073903537",
-    "464587537924",
-  ]
+  cloudtrail_bucket_name = "${var.project_name}-log-monitoring-cloudtrail-${random_id.cloudtrail_bucket_suffix.hex}"
 }

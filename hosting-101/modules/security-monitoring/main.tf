@@ -165,3 +165,17 @@ resource "aws_config_configuration_recorder_status" "this" {
 
   depends_on = [aws_config_delivery_channel.this]
 }
+
+resource "aws_cloudtrail" "this" {
+  count = var.enable_cloudtrail ? 1 : 0
+
+  name                          = "${var.name}-trail"
+  s3_bucket_name                = var.cloudtrail_s3_bucket_name
+  s3_key_prefix                 = var.cloudtrail_s3_key_prefix
+  include_global_service_events = true
+  is_multi_region_trail         = true
+  enable_log_file_validation    = true
+  is_organization_trail         = var.cloudtrail_is_organization_trail
+
+  depends_on = [aws_config_delivery_channel.this]
+}

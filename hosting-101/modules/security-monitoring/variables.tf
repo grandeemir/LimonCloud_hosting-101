@@ -94,3 +94,24 @@ variable "tags" {
   type        = map(string)
   default     = {}
 }
+
+variable "enable_cloudtrail" {
+  description = "Enable AWS CloudTrail for organization-wide logging."
+  type        = bool
+  default     = true
+}
+
+variable "cloudtrail_s3_key_prefix" {
+  description = "S3 bucket name for AWS CloudTrail logs (required when enable_cloudtrail is true)."
+  type        = string
+}
+
+variable "cloudtrail_s3_bucket_name" {
+  description = "S3 bucket name for AWS CloudTrail logs (required when enable_cloudtrail is true)."
+  type        = string
+}
+
+variable "cloudtrail_is_organization_trail" {
+  description = "Indicates if the CloudTrail is an organization trail (required when enable_cloudtrail is true)."
+  type        = bool
+}

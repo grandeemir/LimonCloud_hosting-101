@@ -18,3 +18,15 @@ variable "additional_tags" {
   type = map(string)
   default = {}
 }
+
+variable "cloudtrail_source_account_id" {
+  type = string
+}
+
+variable "ou_ids" {
+  type = string
+}
+
+variable "config_source_account_ids" {
+  type = list(string)
+}
