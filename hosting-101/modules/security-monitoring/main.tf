@@ -166,16 +166,32 @@ resource "aws_config_configuration_recorder_status" "this" {
   depends_on = [aws_config_delivery_channel.this]
 }
 
-resource "aws_cloudtrail" "this" {
+################################################################################
+# CloudTrail
+################################################################################  
+
+resource "aws_cloudtrail" "organization" {
   count = var.enable_cloudtrail ? 1 : 0
+  name           = var.cloudtrail_name
+  s3_bucket_name = var.cloudtrail_s3_bucket_name
+  s3_key_prefix  = var.cloudtrail_s3_key_prefix
 
-  name                          = "${var.name}-trail"
-  s3_bucket_name                = var.cloudtrail_s3_bucket_name
-  s3_key_prefix                 = var.cloudtrail_s3_key_prefix
-  include_global_service_events = true
+  is_organization_trail         = true
   is_multi_region_trail         = true
+  include_global_service_events = true
   enable_log_file_validation    = true
-  is_organization_trail         = var.cloudtrail_is_organization_trail
+  enable_logging                = true
 
-  depends_on = [aws_config_delivery_channel.this]
+  # Bucket SSE-S3 (AES256) kullandığı için varsayılan olarak null
+  kms_key_id = var.cloudtrail_kms_key_arn
+
+  # Yalnızca Management Events (ilk organizasyon trail'i için ücretsiz katman)
+  event_selector {
+    read_write_type           = "All"
+    include_management_events = true
+  }
+
+  tags = merge(var.tags, {
+    Name = var.cloudtrail_name
+  })
 }

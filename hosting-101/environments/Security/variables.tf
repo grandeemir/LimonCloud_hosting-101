@@ -165,3 +165,28 @@ variable "cloudtrail_is_organization_trail" {
   description = "Indicates if the CloudTrail is an organization trail (required when enable_cloudtrail is true)."
   type        = bool
 }
+
+variable "cloudtrail_name" {
+  description = "Name of the CloudTrail trail (required when enable_cloudtrail is true)."
+  type        = string
+}
+
+variable "cloudtrail_kms_key_arn" {
+  description = "The ARN of the KMS key used to encrypt the CloudTrail logs (required when enable_cloudtrail is true)."
+  type        = string
+}
+
+variable "cloudtrail_is_multi_region_trail" {
+  description = "Indicates if the CloudTrail is a multi-region trail (required when enable_cloudtrail is true)."
+  type        = bool
+}
+
+variable "managament_account_region" {
+  description = "AWS region for the management account."
+  type        = string
+}
+
+variable "managament_account_profile" {
+  description = "AWS CLI profile for the management account."
+  type        = string
+}

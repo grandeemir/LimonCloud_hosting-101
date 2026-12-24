@@ -2,7 +2,7 @@ module "acm" {
   source  = "terraform-aws-modules/acm/aws"
   version = "~> 5.0"
 
-  domain_name               = "dev.hosting-101.site"
+  domain_name               = var.domain_name
   subject_alternative_names = ["*.hosting-101.com"]
   zone_id                   = var.route53_zone_id
   validation_method         = "DNS"
@@ -16,8 +16,8 @@ module "acm_us_east_1" {
     aws = aws.us_east_1
   }
 
-  domain_name               = "dev.hosting-101.site"
-  subject_alternative_names = ["*.hosting-101.site"]
+  domain_name               = var.domain_name
+  subject_alternative_names = var.subject_alternative_names
   zone_id                   = var.route53_zone_id
   validation_method         = "DNS"
 }

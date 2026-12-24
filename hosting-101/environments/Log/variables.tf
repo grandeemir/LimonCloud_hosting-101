@@ -12,6 +12,7 @@ variable "aws_region" {
 
 variable "noncurrent_version_glacier_transition_days" {
   type = number
+  default = 90
 }
 
 variable "additional_tags" {
@@ -29,4 +30,12 @@ variable "ou_ids" {
 
 variable "config_source_account_ids" {
   type = list(string)
+}
+
+variable "management_account_id" {
+  type = string
+}
+
+variable "security_account_id" {
+  type = string
 }

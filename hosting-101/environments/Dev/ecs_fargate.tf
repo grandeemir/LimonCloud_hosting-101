@@ -40,8 +40,8 @@ resource "aws_ecs_task_definition" "wordpress" {
   family                   = "${var.project_name}-${var.environment}-wordpress"
   requires_compatibilities = ["FARGATE"]
   network_mode             = "awsvpc"
-  cpu                      = "1024" # Dev maliyeti için istersen "512" / "1024" yapabilirsin
-  memory                   = "2048"
+  cpu                      = "512" # Dev maliyeti için istersen "512" / "1024" yapabilirsin
+  memory                   = "1024"
   execution_role_arn       = aws_iam_role.ecs_task_execution.arn
 
   volume {

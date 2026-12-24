@@ -1,6 +1,6 @@
 locals {
   common_tags = {
-    project  = var.project_name
+    project     = var.project_name
     Environment = "security"
     ManagedBy   = "terraform"
     Owner       = "grandeemir"

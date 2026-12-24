@@ -57,9 +57,7 @@ resource "aws_s3_bucket_public_access_block" "cloudtrail_bucket" {
   ignore_public_acls      = true
   restrict_public_buckets = true
 }
-
 data "aws_iam_policy_document" "cloudtrail_bucket_policy" {
-  # 1. HTTP (şifresiz) erişimleri engelle
   statement {
     sid    = "DenyInsecureTransport"
     effect = "Deny"
@@ -82,9 +80,6 @@ data "aws_iam_policy_document" "cloudtrail_bucket_policy" {
     }
   }
 
-  # ---------------------------------------------------------------------------
-  # AWS CloudTrail İzinleri
-  # ---------------------------------------------------------------------------
   statement {
     sid    = "AWSCloudTrailAclCheck"
     effect = "Allow"
@@ -99,31 +94,30 @@ data "aws_iam_policy_document" "cloudtrail_bucket_policy" {
 
     condition {
       test     = "StringEquals"
-      variable = "aws:SourceAccount"
-      values   = [var.cloudtrail_source_account_id]
+      variable = "aws:SourceOrgID"
+      values   = ["o-lq8jzzdf2a"]
     }
   }
 
-  dynamic "statement" {
-    for_each = toset([var.cloudtrail_source_account_id])
+  statement {
+    sid    = "AWSCloudTrailAccountWrite"
+    effect = "Allow"
 
-    content {
-      sid    = "AWSCloudTrailWrite${statement.value}"
-      effect = "Allow"
+    principals {
+      type        = "Service"
+      identifiers = ["cloudtrail.amazonaws.com"]
+    }
 
-      principals {
-        type        = "Service"
-        identifiers = ["cloudtrail.amazonaws.com"]
-      }
+    actions = ["s3:PutObject"]
+    resources = [
+      "${aws_s3_bucket.cloudtrail_bucket.arn}/AWSLogs/${var.management_account_id}/*",
+      "${aws_s3_bucket.cloudtrail_bucket.arn}/AWSLogs/${var.security_account_id}/*",
+    ]
 
-      actions   = ["s3:PutObject"]
-      resources = ["${aws_s3_bucket.cloudtrail_bucket.arn}/AWSLogs/${statement.value}/*"]
-
-      condition {
-        test     = "StringEquals"
-        variable = "aws:SourceAccount"
-        values   = [statement.value]
-      }
+    condition {
+      test     = "StringEquals"
+      variable = "aws:SourceOrgID"
+      values   = ["o-lq8jzzdf2a"]
     }
   }
 
@@ -137,12 +131,12 @@ data "aws_iam_policy_document" "cloudtrail_bucket_policy" {
     }
 
     actions   = ["s3:PutObject"]
-    resources = ["${aws_s3_bucket.cloudtrail_bucket.arn}/AWSLogs/${var.ou_ids}/*"] # Kendi Organization ID'n
+    resources = ["${aws_s3_bucket.cloudtrail_bucket.arn}/AWSLogs/o-lq8jzzdf2a/*"]
 
     condition {
       test     = "StringEquals"
-      variable = "aws:SourceAccount"
-      values   = [var.cloudtrail_source_account_id] # Trail'in oluşturulduğu Mgmt veya Security hesap ID'si
+      variable = "aws:SourceOrgID"
+      values   = ["o-lq8jzzdf2a"]
     }
   }
 }

@@ -98,7 +98,6 @@ variable "tags" {
 variable "enable_cloudtrail" {
   description = "Enable AWS CloudTrail for organization-wide logging."
   type        = bool
-  default     = true
 }
 
 variable "cloudtrail_s3_key_prefix" {
@@ -114,4 +113,20 @@ variable "cloudtrail_s3_bucket_name" {
 variable "cloudtrail_is_organization_trail" {
   description = "Indicates if the CloudTrail is an organization trail (required when enable_cloudtrail is true)."
   type        = bool
+}
+
+variable "cloudtrail_is_multi_region_trail" {
+  description = "Indicates if the CloudTrail is a multi-region trail (required when enable_cloudtrail is true)."
+  type        = bool
+}
+
+variable "cloudtrail_name" {
+  description = "Name of the CloudTrail (required when enable_cloudtrail is true)."
+  type        = string
+}
+
+variable "cloudtrail_kms_key_arn" {
+  description = "KMS key ARN for encrypting CloudTrail logs (optional)."
+  type        = string
+  default     = null
 }
