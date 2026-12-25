@@ -1,0 +1,10 @@
+.git
+.gitignore
+.env
+node_modules
+*.log
+.DS_Store
+Thumbs.db
+README.md
+docker-compose.yml
+aws

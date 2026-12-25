@@ -1,0 +1,17 @@
+/*
+Theme Name: Hosting 101 — Modern Luxury White & New Year 2027 Edition
+Theme URI: https://hosting-101.com
+Author: Hosting 101 Engineering
+Author URI: https://hosting-101.com
+Description: Ultra-fast, stateless AWS-ready WordPress theme for hosting-101.com — independent web hosting comparisons, global TTFB benchmarks, and 101 cloud architecture guides. Features a Modern Luxury White palette with an optional New Year 2027 Champagne Gold Holiday Edition toggle.
+Version: 2.0.27
+Requires at least: 6.5
+Tested up to: 6.8
+Requires PHP: 8.2
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: hosting-101
+Tags: custom-menu, featured-images, full-width-template, theme-options, translation-ready, block-styles
+*/
+
+/* All visual design tokens and component stylesheets are modularly enqueued from /assets/css/ */

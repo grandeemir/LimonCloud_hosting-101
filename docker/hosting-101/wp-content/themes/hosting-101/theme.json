@@ -1,0 +1,105 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": true,
+    "useRootPaddingAwareAlignments": true,
+    "color": {
+      "defaultPalette": false,
+      "defaultGradients": false,
+      "palette": [
+        { "slug": "porcelain", "color": "#FFFFFF", "name": "Crisp Porcelain" },
+        { "slug": "alabaster", "color": "#F8FAFC", "name": "Soft Alabaster" },
+        { "slug": "ice-gray", "color": "#E2E8F0", "name": "Ice Gray" },
+        { "slug": "obsidian", "color": "#0F172A", "name": "Deep Obsidian" },
+        { "slug": "slate", "color": "#334155", "name": "Slate" },
+        { "slug": "muted", "color": "#64748B", "name": "Muted Slate" },
+        { "slug": "midnight-navy", "color": "#1E293B", "name": "Architectural Midnight Navy" },
+        { "slug": "evergreen", "color": "#0F5132", "name": "Deep Frosted Evergreen" },
+        { "slug": "evergreen-tint", "color": "#ECFDF5", "name": "Evergreen Mist" },
+        { "slug": "champagne", "color": "#C8A24A", "name": "Champagne Gold" },
+        { "slug": "champagne-light", "color": "#E5C97B", "name": "Champagne Highlight" },
+        { "slug": "champagne-deep", "color": "#B89135", "name": "Burnished Gold" },
+        { "slug": "champagne-tint", "color": "#FBF7EC", "name": "Champagne Silk" }
+      ],
+      "gradients": [
+        {
+          "slug": "champagne-ribbon",
+          "gradient": "linear-gradient(135deg, #E5C97B 0%, #C8A24A 52%, #B89135 100%)",
+          "name": "Champagne Gold Ribbon"
+        },
+        {
+          "slug": "alabaster-frost",
+          "gradient": "linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%)",
+          "name": "Alabaster Frost"
+        }
+      ]
+    },
+    "typography": {
+      "fluid": true,
+      "fontFamilies": [
+        {
+          "fontFamily": "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+          "slug": "display",
+          "name": "Display (Plus Jakarta Sans)"
+        },
+        {
+          "fontFamily": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+          "slug": "body",
+          "name": "UI Body (Inter)"
+        },
+        {
+          "fontFamily": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
+          "slug": "mono",
+          "name": "Metrics Mono (JetBrains Mono)"
+        }
+      ],
+      "fontSizes": [
+        { "slug": "xs", "size": "0.75rem", "name": "XS" },
+        { "slug": "sm", "size": "0.875rem", "name": "Small" },
+        { "slug": "base", "size": "1rem", "name": "Base" },
+        { "slug": "lg", "size": "1.125rem", "name": "Large" },
+        { "slug": "xl", "size": "1.375rem", "name": "XL" },
+        { "slug": "2xl", "size": "1.75rem", "name": "2XL" },
+        { "slug": "3xl", "size": "2.25rem", "name": "3XL" },
+        { "slug": "4xl", "size": "3.25rem", "name": "Hero Display" }
+      ]
+    },
+    "layout": {
+      "contentSize": "820px",
+      "wideSize": "1240px"
+    },
+    "spacing": {
+      "units": ["px", "rem", "%", "vw"]
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "var(--wp--preset--color--porcelain)",
+      "text": "var(--wp--preset--color--obsidian)"
+    },
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--body)",
+      "fontSize": "var(--wp--preset--font-size--base)",
+      "lineHeight": "1.65"
+    },
+    "elements": {
+      "heading": {
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--display)",
+          "fontWeight": "700",
+          "letterSpacing": "-0.025em",
+          "lineHeight": "1.15"
+        },
+        "color": {
+          "text": "var(--wp--preset--color--obsidian)"
+        }
+      },
+      "link": {
+        "color": {
+          "text": "var(--wp--preset--color--midnight-navy)"
+        }
+      }
+    }
+  }
+}

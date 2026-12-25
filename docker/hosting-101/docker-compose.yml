@@ -1,0 +1,110 @@
+# Local AWS-Parity Topology for hosting-101.com
+# Mirrors: ECS Fargate (WordPress + Nginx + PHP 8.4) + Amazon RDS MariaDB + Amazon ElastiCache Memcached + EFS Uploads Volume
+
+services:
+  wordpress:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hosting101-app
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    environment:
+      WP_ENV: "${WP_ENV:-development}"
+      WP_HOME: "${WP_HOME:-http://localhost:8080}"
+      WP_SITEURL: "${WP_SITEURL:-http://localhost:8080}"
+      # Amazon RDS for MariaDB compatible env vars
+      DB_HOST: "${DB_HOST:-mariadb:3306}"
+      DB_NAME: "${DB_NAME:-hosting101}"
+      DB_USER: "${DB_USER:-hosting101_user}"
+      DB_PASSWORD: "${DB_PASSWORD:-hosting101_local_pass}"
+      DB_CHARSET: "utf8mb4"
+      DB_COLLATE: "utf8mb4_unicode_520_ci"
+      DB_SSL: "${DB_SSL:-false}"
+      DB_SSL_CA: "${DB_SSL_CA:-}"
+      DB_TABLE_PREFIX: "${DB_TABLE_PREFIX:-h101_}"
+      # Amazon ElastiCache for Memcached compatible env vars
+      MEMCACHED_HOST: "${MEMCACHED_HOST:-memcached}"
+      MEMCACHED_PORT: "${MEMCACHED_PORT:-11211}"
+      WP_CACHE: "true"
+      WP_CACHE_KEY_SALT: "${WP_CACHE_KEY_SALT:-hosting101_v2027_}"
+      # Secrets Manager compatible WordPress Auth Keys & Salts
+      AUTH_KEY: "${AUTH_KEY:-local-dev-auth-key-change-in-aws-secrets-manager-01}"
+      SECURE_AUTH_KEY: "${SECURE_AUTH_KEY:-local-dev-secure-auth-key-change-in-aws-secrets-manager-02}"
+      LOGGED_IN_KEY: "${LOGGED_IN_KEY:-local-dev-logged-in-key-change-in-aws-secrets-manager-03}"
+      NONCE_KEY: "${NONCE_KEY:-local-dev-nonce-key-change-in-aws-secrets-manager-04}"
+      AUTH_SALT: "${AUTH_SALT:-local-dev-auth-salt-change-in-aws-secrets-manager-05}"
+      SECURE_AUTH_SALT: "${SECURE_AUTH_SALT:-local-dev-secure-auth-salt-change-in-aws-secrets-manager-06}"
+      LOGGED_IN_SALT: "${LOGGED_IN_SALT:-local-dev-logged-in-salt-change-in-aws-secrets-manager-07}"
+      NONCE_SALT: "${NONCE_SALT:-local-dev-nonce-salt-change-in-aws-secrets-manager-08}"
+      # CloudFront / ALB Reverse Proxy & Production flags
+      TRUSTED_PROXY_IPS: "${TRUSTED_PROXY_IPS:-10.0.0.0/8,172.16.0.0/12,192.168.0.0/16}"
+      DISABLE_WP_CRON: "${DISABLE_WP_CRON:-true}"
+      DISALLOW_FILE_MODS: "${DISALLOW_FILE_MODS:-false}"
+      WP_DEBUG: "${WP_DEBUG:-false}"
+    volumes:
+      # Simulates Amazon EFS mount point for stateless horizontal scaling
+      - efs_uploads:/var/www/html/wp-content/uploads
+      # Live mount theme & drop-in during local development (remove mounts in ECS)
+      - ./wp-content/themes/hosting-101:/var/www/html/wp-content/themes/hosting-101
+      - ./wp-content/object-cache.php:/var/www/html/wp-content/object-cache.php:ro
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      memcached:
+        condition: service_healthy
+    networks:
+      - hosting101-net
+
+  mariadb:
+    image: mariadb:11.4
+    container_name: hosting101-mariadb
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: "${DB_NAME:-hosting101}"
+      MARIADB_USER: "${DB_USER:-hosting101_user}"
+      MARIADB_PASSWORD: "${DB_PASSWORD:-hosting101_local_pass}"
+      MARIADB_ROOT_PASSWORD: "${DB_ROOT_PASSWORD:-hosting101_root_pass}"
+    command:
+      - "--character-set-server=utf8mb4"
+      - "--collation-server=utf8mb4_unicode_520_ci"
+      - "--innodb-buffer-pool-size=256M"
+      - "--max-connections=200"
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - hosting101-net
+
+  memcached:
+    image: memcached:1.6-alpine
+    container_name: hosting101-memcached
+    restart: unless-stopped
+    command:
+      - "memcached"
+      - "-m"
+      - "128"
+      - "-c"
+      - "1024"
+      - "-I"
+      - "4m"
+    healthcheck:
+      test: ["CMD-SHELL", "echo stats | nc -w 1 127.0.0.1 11211 | grep -q uptime"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    networks:
+      - hosting101-net
+
+volumes:
+  mariadb_data:
+  efs_uploads:
+
+networks:
+  hosting101-net:
+    driver: bridge

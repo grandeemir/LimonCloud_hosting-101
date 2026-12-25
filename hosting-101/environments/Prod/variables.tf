@@ -1,9 +1,3 @@
-variable "tags" {
-
-  type    = map(string)
-  default = local.tags
-}
-
 variable "project_name" {
   default = "hosting-101"
   type    = string
@@ -30,4 +24,13 @@ variable "route53_zone_id" {
 
 variable "origin_verify_header_value" {
   type = string
+}
+
+variable "tags" {
+  type = map(string)
+  default = {
+    Project     = "hosting-101"
+    Environment = "prod"
+    ManagedBy   = "Terraform"
+  }
 }

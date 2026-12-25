@@ -1,0 +1,167 @@
+/* ==========================================================================
+   Premium Motion System — Silky Blur-to-Crisp Reveals, Satin Shimmer, Spring UI
+   ========================================================================== */
+
+/* Ambient Champagne & Frosted Winter Snowfall Overlay (Foreground Atmospheric Depth) */
+#h101-holiday-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 45;
+  opacity: 0.96;
+  transition: opacity 500ms var(--h101-ease);
+}
+
+#h101-holiday-canvas.is-paused {
+  opacity: 0;
+}
+
+/* Choreographed Hero Entrance (Runs Immediately on First Paint) */
+.js-ready [data-hero-stagger] {
+  opacity: 0;
+  transform: translateY(20px);
+  filter: blur(4px);
+  animation: h101HeroEnter 820ms var(--h101-ease) forwards;
+}
+
+.js-ready [data-hero-stagger="1"] { animation-delay: 40ms; }
+.js-ready [data-hero-stagger="2"] { animation-delay: 130ms; }
+.js-ready [data-hero-stagger="3"] { animation-delay: 220ms; }
+.js-ready [data-hero-stagger="4"] { animation-delay: 310ms; }
+.js-ready [data-hero-stagger="5"] { animation-delay: 180ms; }
+
+@keyframes h101HeroEnter {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* Smooth Scroll Reveal (Subtle Focus + Rise — Never Leaves Content Trapped) */
+.js-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  filter: blur(3px);
+  transition:
+    opacity var(--h101-dur-slow) var(--h101-ease),
+    transform var(--h101-dur-slow) var(--h101-ease),
+    filter var(--h101-dur-slow) var(--h101-ease);
+  will-change: opacity, transform;
+}
+
+.js-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+.js-ready [data-reveal-delay="1"] { transition-delay: 90ms; }
+.js-ready [data-reveal-delay="2"] { transition-delay: 180ms; }
+.js-ready [data-reveal-delay="3"] { transition-delay: 270ms; }
+
+/* Subtle Champagne Satin Sheen on Featured Card */
+.h101-glint::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(
+    112deg,
+    transparent 0%,
+    rgba(232, 206, 136, 0.14) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  pointer-events: none;
+  animation: h101Glint 8.5s var(--h101-ease) infinite;
+}
+
+@keyframes h101Glint {
+  0%, 76% { left: -130%; }
+  100% { left: 165%; }
+}
+
+/* Toast Top-Center Slide */
+@keyframes h101ToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Live Status Soft Pulse */
+.h101-pulse {
+  position: relative;
+}
+
+.h101-pulse::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2px solid var(--h101-evergreen);
+  opacity: 0;
+  animation: h101Pulse 2.6s var(--h101-ease) infinite;
+}
+
+@keyframes h101Pulse {
+  0% { transform: scale(0.8); opacity: 0.65; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+/* Animated SVG Ring & Spline Curve */
+.h101-ring-progress {
+  transition: stroke-dashoffset 1300ms var(--h101-ease);
+}
+
+.h101-bm-svg path {
+  transition: d 520ms var(--h101-ease);
+}
+
+/* Price Morph Animation */
+.h101-price-value.is-morphing {
+  animation: h101PricePop 320ms var(--h101-ease);
+}
+
+@keyframes h101PricePop {
+  0% { opacity: 0.35; transform: translateY(6px); filter: blur(2px); }
+  100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+/* Step Panel Gentle Slide */
+.h101-step-enter {
+  animation: h101StepIn 360ms var(--h101-ease) forwards;
+}
+
+@keyframes h101StepIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Accessibility: Strict Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  #h101-holiday-canvas { display: none !important; }
+  .js-ready [data-reveal],
+  .js-ready [data-hero-stagger] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}

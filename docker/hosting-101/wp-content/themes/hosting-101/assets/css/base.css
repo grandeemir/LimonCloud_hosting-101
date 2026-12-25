@@ -1,0 +1,313 @@
+/* ==========================================================================
+   Base Reset, Editorial Typography, Spacing & Refined Controls
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background-color: var(--h101-bg);
+  color: var(--h101-ink-body);
+  font-family: var(--h101-font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  overflow-x: clip;
+}
+
+img,
+svg {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--h101-dur-fast) var(--h101-ease);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+h1, h2, h3, h4, h5 {
+  margin: 0;
+  font-family: var(--h101-font-display);
+  color: var(--h101-ink);
+  font-weight: 700;
+  letter-spacing: -0.032em;
+  line-height: 1.12;
+}
+
+p {
+  margin: 0;
+}
+
+.h101-mono {
+  font-family: var(--h101-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only,
+.screen-reader-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--h101-gold-deep);
+  outline-offset: 2px;
+}
+
+/* Containers & Generous Vertical Rhythm */
+.h101-container {
+  width: 100%;
+  max-width: var(--h101-container);
+  margin-inline: auto;
+  padding-inline: 28px;
+}
+
+.h101-section {
+  position: relative;
+  padding-block: 96px;
+  z-index: var(--h101-z-content);
+}
+
+.h101-section--alt {
+  background-color: var(--h101-surface);
+  border-top: 1px solid var(--h101-border);
+  border-bottom: 1px solid var(--h101-border);
+}
+
+.h101-section--compact {
+  padding-block: 64px;
+}
+
+/* Subtle Architectural Ambient Texture */
+.h101-bg-grid {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.h101-bg-dots {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.2) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Section Headers — Explicit align-items: flex-start so pills NEVER stretch */
+.h101-section-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 680px;
+  margin-bottom: 48px;
+}
+
+.h101-section-head--center {
+  margin-inline: auto;
+  text-align: center;
+  align-items: center;
+}
+
+.h101-section-head--row {
+  max-width: none;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 28px;
+}
+
+.h101-section-title {
+  font-size: clamp(1.85rem, 3.1vw, 2.65rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.h101-section-lead {
+  font-size: 1.05rem;
+  color: var(--h101-ink-muted);
+  max-width: 54ch;
+  line-height: 1.6;
+}
+
+/* Minimalist Pills */
+.h101-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  padding: 5px 13px;
+  border-radius: var(--h101-radius-pill);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border: 1px solid var(--h101-border);
+  background: var(--h101-bg);
+  color: var(--h101-ink);
+  white-space: nowrap;
+}
+
+.h101-pill--gold {
+  background: var(--h101-gold-tint);
+  border-color: var(--h101-gold-border);
+  color: var(--h101-gold-ink);
+}
+
+.h101-pill--evergreen {
+  background: var(--h101-evergreen-soft);
+  border-color: var(--h101-evergreen-border);
+  color: var(--h101-evergreen);
+}
+
+/* Premium Tactile Buttons */
+.h101-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: var(--h101-radius-sm);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  border: 1px solid transparent;
+  overflow: hidden;
+  transition:
+    transform var(--h101-dur-fast) var(--h101-ease),
+    background-color var(--h101-dur-fast) var(--h101-ease),
+    border-color var(--h101-dur-fast) var(--h101-ease),
+    box-shadow var(--h101-dur-base) var(--h101-ease);
+  white-space: nowrap;
+}
+
+.h101-btn:hover {
+  transform: translateY(-2px);
+}
+
+.h101-btn:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.h101-btn--primary {
+  background: var(--h101-navy);
+  color: #FFFFFF;
+  box-shadow: 0 10px 24px -10px rgba(11, 18, 32, 0.45);
+}
+
+.h101-btn--primary:hover {
+  background: var(--h101-navy-hover);
+  box-shadow: 0 16px 32px -10px rgba(11, 18, 32, 0.52);
+}
+
+.h101-btn--gold {
+  background: var(--h101-gold-gradient);
+  color: #1D1404;
+  border-color: rgba(166, 130, 46, 0.45);
+  box-shadow: 0 12px 26px -12px rgba(166, 130, 46, 0.55);
+}
+
+.h101-btn--gold::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.4) 50%, transparent 75%);
+  transform: translateX(-110%);
+  transition: transform 650ms var(--h101-ease);
+}
+
+.h101-btn--gold:hover::after {
+  transform: translateX(110%);
+}
+
+.h101-btn--secondary {
+  background: var(--h101-bg);
+  color: var(--h101-ink);
+  border-color: var(--h101-border-strong);
+  box-shadow: var(--h101-shadow-xs);
+}
+
+.h101-btn--secondary:hover {
+  background: var(--h101-surface);
+  border-color: var(--h101-navy);
+}
+
+.h101-btn--ghost {
+  background: transparent;
+  color: var(--h101-ink-body);
+  padding: 9px 14px;
+}
+
+.h101-btn--ghost:hover {
+  background: var(--h101-surface-subtle);
+  color: var(--h101-ink);
+}
+
+.h101-btn--sm {
+  padding: 9px 15px;
+  font-size: 0.85rem;
+}
+
+.h101-btn--lg {
+  padding: 15px 28px;
+  font-size: 0.98rem;
+  border-radius: 13px;
+}
+
+.h101-btn--full {
+  width: 100%;
+}
+
+/* Status Dot */
+.h101-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--h101-evergreen);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.h101-dot--gold {
+  background: var(--h101-gold);
+}
+
+@media (max-width: 768px) {
+  .h101-container {
+    padding-inline: 20px;
+  }
+  .h101-section {
+    padding-block: 64px;
+  }
+  .h101-section-head--row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

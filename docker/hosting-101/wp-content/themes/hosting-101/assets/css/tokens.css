@@ -1,0 +1,75 @@
+/* ==========================================================================
+   Hosting 101 — Luxury Minimalist Design Tokens
+   Crisp Porcelain White + Architectural Obsidian + Champagne Gold (2027)
+   ========================================================================== */
+
+:root {
+  /* Core Surfaces */
+  --h101-bg: #FFFFFF;
+  --h101-surface: #F9FAFB;
+  --h101-surface-elevated: #FFFFFF;
+  --h101-surface-subtle: #F1F5F9;
+
+  /* Hairline Borders */
+  --h101-border: #EAECEF;
+  --h101-border-strong: #D5DCE4;
+
+  /* Ink & Typography */
+  --h101-ink: #0B1220;
+  --h101-ink-body: #334155;
+  --h101-ink-muted: #64748B;
+
+  /* Signature Architectural Accents */
+  --h101-navy: #0F172A;
+  --h101-navy-hover: #1E293B;
+  --h101-evergreen: #0F5132;
+  --h101-evergreen-soft: #ECFDF5;
+  --h101-evergreen-border: #B7E4CE;
+
+  /* Champagne Gold (Tasteful New Year 2027 Accents) */
+  --h101-gold: #C6A14A;
+  --h101-gold-light: #E6CB84;
+  --h101-gold-deep: #A6822E;
+  --h101-gold-ink: #7A5C16;
+  --h101-gold-tint: #FCF8EE;
+  --h101-gold-border: rgba(198, 161, 74, 0.38);
+  --h101-gold-gradient: linear-gradient(135deg, #E8CE88 0%, #C6A14A 55%, #AE8932 100%);
+
+  /* Glassmorphism & Soft Luxury Shadows */
+  --h101-glass: rgba(255, 255, 255, 0.78);
+  --h101-glass-strong: rgba(255, 255, 255, 0.92);
+  --h101-shadow-xs: 0 1px 2px rgba(11, 18, 32, 0.03);
+  --h101-shadow-sm: 0 6px 20px -6px rgba(11, 18, 32, 0.06), 0 1px 3px rgba(11, 18, 32, 0.03);
+  --h101-shadow-md: 0 18px 42px -12px rgba(11, 18, 32, 0.09), 0 4px 12px -4px rgba(11, 18, 32, 0.04);
+  --h101-shadow-lg: 0 30px 68px -18px rgba(11, 18, 32, 0.12), 0 10px 24px -8px rgba(11, 18, 32, 0.05);
+  --h101-shadow-gold: 0 22px 48px -16px rgba(166, 130, 46, 0.22), 0 0 0 1px rgba(198, 161, 74, 0.45);
+
+  /* Typography */
+  --h101-font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --h101-font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --h101-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Geometry */
+  --h101-container: 1200px;
+  --h101-radius-xs: 8px;
+  --h101-radius-sm: 12px;
+  --h101-radius-md: 18px;
+  --h101-radius-lg: 24px;
+  --h101-radius-pill: 9999px;
+
+  /* Refined Motion Curves */
+  --h101-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --h101-ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --h101-dur-fast: 200ms;
+  --h101-dur-base: 380ms;
+  --h101-dur-slow: 680ms;
+
+  /* Z-Index */
+  --h101-z-canvas: 1;
+  --h101-z-content: 2;
+  --h101-z-sticky: 40;
+  --h101-z-header: 60;
+  --h101-z-mega: 75;
+  --h101-z-modal: 90;
+  --h101-z-toast: 100;
+}
