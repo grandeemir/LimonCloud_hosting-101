@@ -3,7 +3,7 @@ module "acm" {
   version = "~> 5.0"
 
   domain_name               = var.domain_name
-  subject_alternative_names = ["*.hosting-101.com"]
+  subject_alternative_names = ["*.dev.hosting-101.site"]
   zone_id                   = var.route53_zone_id
   validation_method         = "DNS"
 }
@@ -17,7 +17,7 @@ module "acm_us_east_1" {
   }
 
   domain_name               = var.domain_name
-  subject_alternative_names = var.subject_alternative_names
+  subject_alternative_names = ["*.dev.hosting-101.site"]
   zone_id                   = var.route53_zone_id
   validation_method         = "DNS"
 }

@@ -38,11 +38,4 @@ variable "origin_verify_header_value" {
 variable "domain_name" {
   description = "Domain name for the ACM certificate."
   type        = string
-  default     = "dev.hosting-101.site"
-}
-
-variable "subject_alternative_names" {
-  description = "Subject alternative names for the ACM certificate."
-  type        = string
-  default     = ["*.hosting-101.site"]
 }

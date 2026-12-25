@@ -4,6 +4,7 @@ module "efs" {
 
   name      = "${var.project_name}-efs"
   encrypted = true
+  create_security_group = false
 
   mount_targets = {
     for idx, subnet_id in module.vpc.private_subnets :

@@ -18,7 +18,7 @@ module "ecs_sg" {
   name   = "${var.project_name}-ecs-sg"
   vpc_id = module.vpc.vpc_id
   computed_ingress_with_source_security_group_id = [
-    { from_port = 80, to_port = 80, protocol = "tcp", source_security_group_id = module.alb_sg.security_group_id }
+    { from_port = 8080, to_port = 8080, protocol = "tcp", source_security_group_id = module.alb_sg.security_group_id }
   ]
   number_of_computed_ingress_with_source_security_group_id = 1
   egress_rules = ["all-all"]

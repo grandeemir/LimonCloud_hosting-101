@@ -6,7 +6,9 @@ module "alb" {
   load_balancer_type = "application"
   vpc_id             = module.vpc.vpc_id
   subnets            = module.vpc.public_subnets
+  create_security_group = false
   security_groups    = [module.alb_sg.security_group_id]
+  enable_deletion_protection = false
 
   listeners = {
     http-https-redirect = {
@@ -51,7 +53,7 @@ module "alb" {
     wordpress = {
       name_prefix       = "wp-"
       protocol          = "HTTP"
-      port              = 80
+      port              = 8080
       target_type       = "ip"
       create_attachment = false
       health_check = {
