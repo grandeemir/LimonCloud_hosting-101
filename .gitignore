@@ -1,4 +1,5 @@
 # Terraform önbellek ve indirilen modüller/provider'lar (tüm alt klasörlerde)
+.terraform/*
 .terraform/
 
 # State dosyaları (kesinlikle Git'e gitmemeli)
