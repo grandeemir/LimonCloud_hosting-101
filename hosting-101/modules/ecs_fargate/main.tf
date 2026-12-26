@@ -43,7 +43,7 @@ resource "aws_iam_role_policy" "ecs_secrets_access" {
       {
         Effect   = "Allow"
         Action   = ["secretsmanager:GetSecretValue"]
-        Resource = [module.rds.db_instance_master_user_secret_arn]
+        Resource = [var.db_master_user_secret_arn]
       }
     ]
   })
@@ -64,11 +64,11 @@ resource "aws_ecs_task_definition" "wordpress" {
     name = "wp-content"
 
     efs_volume_configuration {
-      file_system_id     = module.efs.id
+      file_system_id     = var.efs_file_system_id
       transit_encryption = "ENABLED"
 
       authorization_config {
-        access_point_id = module.efs.access_points["wordpress"].id
+        access_point_id = var.efs_access_point_id
       }
     }
   }
@@ -76,7 +76,7 @@ resource "aws_ecs_task_definition" "wordpress" {
   container_definitions = jsonencode([
     {
       name      = "wordpress"
-      image     = "${aws_ecr_repository.wordpress.repository_url}:latest"
+      image     = "${var.ecr_repository_url}:${var.image_tag}"
       essential = true
 
       portMappings = [
@@ -96,23 +96,23 @@ resource "aws_ecs_task_definition" "wordpress" {
       ]
 
       environment = [
-        { name = "DB_HOST", value = "${module.rds.db_instance_address}:3306" },
+        { name = "DB_HOST", value = "${var.db_host}:3306" },
         { name = "DB_NAME", value = "wordpress" },
         { name = "DB_USER", value = "wpadmin" },
         { name = "DB_SSL", value = "true" },
         { name = "DB_SSL_CA", value = "/etc/ssl/certs/rds-global-bundle.pem" },
-        { name = "WP_HOME", value = "https://hosting-101.site" },
-        { name = "WP_SITEURL", value = "https://hosting-101.site" },
-        { name = "WP_ENV", value = "production" },
+        { name = "WP_HOME", value = var.site_url },
+        { name = "WP_SITEURL", value = var.site_url },
+        { name = "WP_ENV", value = var.wp_env },
         { name = "WP_CACHE", value = "true" },
-        { name = "MEMCACHED_HOST", value = aws_elasticache_cluster.memcached.configuration_endpoint },
+        { name = "MEMCACHED_HOST", value = var.memcached_host },
         { name = "MEMCACHED_PORT", value = "11211" }
       ]
 
       secrets = [
         {
           name      = "DB_PASSWORD"
-          valueFrom = "${module.rds.db_instance_master_user_secret_arn}:password::"
+          valueFrom = "${var.db_master_user_secret_arn}:password::"
         }
       ]
 
@@ -120,7 +120,7 @@ resource "aws_ecs_task_definition" "wordpress" {
         logDriver = "awslogs"
         options = {
           "awslogs-group"         = aws_cloudwatch_log_group.wordpress.name
-          "awslogs-region"        = "us-east-1"
+          "awslogs-region"        = var.aws_region
           "awslogs-stream-prefix" = "ecs"
         }
       }
@@ -148,7 +148,7 @@ resource "aws_ecs_service" "wordpress" {
   name                              = "${var.project_name}-${var.environment}-wordpress"
   cluster                           = aws_ecs_cluster.this.id
   task_definition                   = aws_ecs_task_definition.wordpress.arn
-  desired_count                     = 1
+  desired_count                     = var.desired_count
   launch_type                       = "FARGATE"
   platform_version                  = "LATEST"
   health_check_grace_period_seconds = 120
@@ -158,13 +158,13 @@ resource "aws_ecs_service" "wordpress" {
   }
 
   network_configuration {
-    subnets          = module.vpc.private_subnets
-    security_groups  = [module.ecs_sg.security_group_id]
+    subnets          = var.private_subnet_ids
+    security_groups  = [var.ecs_security_group_id]
     assign_public_ip = false
   }
 
   load_balancer {
-    target_group_arn = module.alb.target_groups["wordpress"].arn
+    target_group_arn = var.alb_target_group_arn
     container_name   = "wordpress"
     container_port   = 8080
   }
@@ -173,8 +173,8 @@ resource "aws_ecs_service" "wordpress" {
 }
 
 resource "aws_appautoscaling_target" "ecs" {
-  max_capacity = 6
-  min_capacity = 2
+  max_capacity = var.max_capacity
+  min_capacity = var.min_capacity
   # Kendi cluster kaynağının .name değerini kullan (veya doğrudan "limoncloud-hosting-101-prod-cluster")
   resource_id        = "service/${aws_ecs_cluster.this.name}/${aws_ecs_service.wordpress.name}"
   scalable_dimension = "ecs:service:DesiredCount"
@@ -191,7 +191,7 @@ resource "aws_appautoscaling_policy" "ecs_cpu" {
   service_namespace  = aws_appautoscaling_target.ecs.service_namespace
 
   target_tracking_scaling_policy_configuration {
-    target_value       = 50 # Dev testinde daha hızlı tetiklenmesi için 50; Prod'da genellikle 60–70 kullanılır
+    target_value       = var.cpu_target_value # Dev testinde daha hızlı tetiklenmesi için 50; Prod'da genellikle 60–70 kullanılır
     scale_out_cooldown = 60
     scale_in_cooldown  = 300
 

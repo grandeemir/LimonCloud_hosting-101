@@ -2,6 +2,14 @@ resource "random_id" "s3_bucket_suffix" {
   byte_length = 4
 }
 
+module "waf" {
+  source = "../../modules/waf"
+  environment = var.environment
+  project_name = var.project_name
+  tags = local.common_tags
+  rate_limit = 2000 # 5 dakikada IP başına maksimum istek sayısı
+}
+
 module "media_s3" {
   source  = "terraform-aws-modules/s3-bucket/aws"
   version = "~> 4.0"
@@ -25,7 +33,7 @@ module "cloudfront" {
   enabled         = true
   is_ipv6_enabled = false
   price_class     = "PriceClass_100"
-  web_acl_id      = aws_wafv2_web_acl.cloudfront.arn # Düz resource ile oluşturduğun WAFv2
+  web_acl_id      = module.waf.web_acl_arn # WAFv2 arn
 
   create_origin_access_control = true
   origin_access_control = {
@@ -109,8 +117,4 @@ data "aws_iam_policy_document" "media_s3_oac" {
 resource "aws_s3_bucket_policy" "media_s3_oac" {
   bucket = module.media_s3.s3_bucket_id
   policy = data.aws_iam_policy_document.media_s3_oac.json
-}
-
-module "waf" {
-  source = "../../modules/waf"
 }

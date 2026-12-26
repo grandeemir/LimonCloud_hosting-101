@@ -1,0 +1,29 @@
+name: Terraform CI (Format & Validate)
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "hosting-101/**"
+  pull_request:
+    paths:
+      - "hosting-101/**"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Terraform Format Check
+        run: terraform fmt -check -recursive hosting-101
+
+      - name: Terraform Init & Validate (Prod)
+        working-directory: hosting-101/environments/Prod
+        run: |
+          terraform init -backend=false
+          terraform validate

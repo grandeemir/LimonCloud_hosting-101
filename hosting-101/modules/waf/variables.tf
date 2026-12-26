@@ -14,3 +14,9 @@ variable "tags" {
     ManagedBy   = "Terraform"
   }
 }
+
+variable "rate_limit" {
+  description = "5 dakikada IP başına maksimum istek sayısı"
+  type        = number
+  default     = 2000
+}

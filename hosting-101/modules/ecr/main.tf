@@ -4,7 +4,7 @@
 resource "aws_ecr_repository" "wordpress" {
   name                 = lower("${var.project_name}-${var.environment}-wordpress")
   image_tag_mutability = "MUTABLE"
-  force_delete         = true # Prod'da false yapabilirsin
+  force_delete         = var.force_delete # Prod'da false yapabilirsin
 
   image_scanning_configuration {
     scan_on_push = true

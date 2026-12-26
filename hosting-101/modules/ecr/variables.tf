@@ -9,3 +9,8 @@ variable "environment" {
 variable "tags" {
   type = map(string)
 }
+
+variable "force_delete" {
+  type    = bool
+  default = true
+}
