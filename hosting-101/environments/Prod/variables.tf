@@ -40,7 +40,7 @@ variable "aws_region" {
 }
 
 variable "aws_profile" {
-  type    = string
+  type = string
 }
 
 variable "aws_management_region" {
@@ -49,5 +49,5 @@ variable "aws_management_region" {
 }
 
 variable "aws_management_profile" {
-  type    = string
+  type = string
 }

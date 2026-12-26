@@ -25,9 +25,9 @@ module "ecs" {
 }
 
 module "ecr" {
-  source = "../../modules/ecr"
-    project_name = var.project_name
-    environment  = var.environment
-    tags         = local.common_tags
-    force_delete = true # Prod'da false yapabilirsin
+  source       = "../../modules/ecr"
+  project_name = var.project_name
+  environment  = var.environment
+  tags         = local.common_tags
+  force_delete = true # Prod'da false yapabilirsin
 }

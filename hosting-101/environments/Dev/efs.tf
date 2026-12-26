@@ -2,8 +2,8 @@ module "efs" {
   source  = "terraform-aws-modules/efs/aws"
   version = "~> 1.6"
 
-  name      = "${var.project_name}-efs"
-  encrypted = true
+  name                  = "${var.project_name}-efs"
+  encrypted             = true
   create_security_group = false
 
   mount_targets = {
@@ -18,7 +18,7 @@ module "efs" {
     wordpress = {
       posix_user = { gid = 33, uid = 33 } # www-data
       root_directory = {
-        path = "/wp-content"
+        path          = "/wp-content"
         creation_info = { owner_gid = 33, owner_uid = 33, permissions = "755" }
       }
     }

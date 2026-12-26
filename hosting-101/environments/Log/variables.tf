@@ -1,6 +1,6 @@
 variable "project_name" {
-  type        = string
-  default     = "limoncloud-hosting-101"
+  type    = string
+  default = "limoncloud-hosting-101"
 }
 variable "aws_profile" {
   type = string
@@ -11,12 +11,12 @@ variable "aws_region" {
 }
 
 variable "noncurrent_version_glacier_transition_days" {
-  type = number
+  type    = number
   default = 90
 }
 
 variable "additional_tags" {
-  type = map(string)
+  type    = map(string)
   default = {}
 }
 

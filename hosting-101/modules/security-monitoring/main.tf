@@ -96,12 +96,12 @@ data "aws_iam_policy_document" "config_s3" {
   count = var.enable_config ? 1 : 0
 
   statement {
-    actions   = ["s3:PutObject"]
+    actions = ["s3:PutObject"]
     resources = [
-  var.config_s3_key_prefix == null || var.config_s3_key_prefix == ""
-  ? "arn:${local.partition}:s3:::${var.config_s3_bucket_name}/AWSLogs/*"
-  : "arn:${local.partition}:s3:::${var.config_s3_bucket_name}/${var.config_s3_key_prefix}/*"
-]
+      var.config_s3_key_prefix == null || var.config_s3_key_prefix == ""
+      ? "arn:${local.partition}:s3:::${var.config_s3_bucket_name}/AWSLogs/*"
+      : "arn:${local.partition}:s3:::${var.config_s3_bucket_name}/${var.config_s3_key_prefix}/*"
+    ]
 
     condition {
       test     = "StringEquals"
@@ -171,7 +171,7 @@ resource "aws_config_configuration_recorder_status" "this" {
 ################################################################################  
 
 resource "aws_cloudtrail" "organization" {
-  count = var.enable_cloudtrail ? 1 : 0
+  count          = var.enable_cloudtrail ? 1 : 0
   name           = var.cloudtrail_name
   s3_bucket_name = var.cloudtrail_s3_bucket_name
   s3_key_prefix  = var.cloudtrail_s3_key_prefix

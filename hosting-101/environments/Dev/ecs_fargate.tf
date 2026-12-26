@@ -88,33 +88,33 @@ resource "aws_ecs_task_definition" "wordpress" {
       ]
 
       mountPoints = [
-  {
-    sourceVolume  = "wp-content"
-    containerPath = "/var/www/html/wp-content/uploads"
-    readOnly      = false
-  }
-]
+        {
+          sourceVolume  = "wp-content"
+          containerPath = "/var/www/html/wp-content/uploads"
+          readOnly      = false
+        }
+      ]
 
       environment = [
-  { name = "DB_HOST",        value = "${module.rds.db_instance_address}:3306" },
-  { name = "DB_NAME",        value = "wordpress" },
-  { name = "DB_USER",        value = "wpadmin" },
-  { name = "DB_SSL",         value = "true" },
-  { name = "DB_SSL_CA",      value = "/etc/ssl/certs/rds-global-bundle.pem" },
-  { name = "WP_HOME",        value = "https://dev.hosting-101.site" },
-  { name = "WP_SITEURL",     value = "https://dev.hosting-101.site" },
-  { name = "WP_ENV",         value = "development" },
-  { name = "WP_CACHE",       value = "true" },
-  { name = "MEMCACHED_HOST", value = aws_elasticache_cluster.memcached.configuration_endpoint },
-  { name = "MEMCACHED_PORT", value = "11211" }
-]
+        { name = "DB_HOST", value = "${module.rds.db_instance_address}:3306" },
+        { name = "DB_NAME", value = "wordpress" },
+        { name = "DB_USER", value = "wpadmin" },
+        { name = "DB_SSL", value = "true" },
+        { name = "DB_SSL_CA", value = "/etc/ssl/certs/rds-global-bundle.pem" },
+        { name = "WP_HOME", value = "https://dev.hosting-101.site" },
+        { name = "WP_SITEURL", value = "https://dev.hosting-101.site" },
+        { name = "WP_ENV", value = "development" },
+        { name = "WP_CACHE", value = "true" },
+        { name = "MEMCACHED_HOST", value = aws_elasticache_cluster.memcached.configuration_endpoint },
+        { name = "MEMCACHED_PORT", value = "11211" }
+      ]
 
-secrets = [
-  {
-    name      = "DB_PASSWORD"
-    valueFrom = "${module.rds.db_instance_master_user_secret_arn}:password::"
-  }
-]
+      secrets = [
+        {
+          name      = "DB_PASSWORD"
+          valueFrom = "${module.rds.db_instance_master_user_secret_arn}:password::"
+        }
+      ]
 
       logConfiguration = {
         logDriver = "awslogs"

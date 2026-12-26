@@ -1,5 +1,5 @@
 resource "aws_wafv2_web_acl" "cloudfront" {
- # Ana bölgen us-east-1 ise bu satırı kaldırabilirsin
+  # Ana bölgen us-east-1 ise bu satırı kaldırabilirsin
 
   name        = "${var.project_name}-cloudfront-waf"
   description = "Rate limiting and WordPress protection for hosting-101.com"

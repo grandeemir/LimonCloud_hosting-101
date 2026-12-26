@@ -20,11 +20,11 @@ module "cloudfront" {
   source  = "terraform-aws-modules/cloudfront/aws"
   version = "~> 3.4"
 
-  aliases = ["dev.hosting-101.site", "www.dev.hosting-101.site"]
-  enabled             = true
-  is_ipv6_enabled     = false
-  price_class         = "PriceClass_100"
-  web_acl_id          = aws_wafv2_web_acl.cloudfront.arn # Düz resource ile oluşturduğun WAFv2
+  aliases         = ["dev.hosting-101.site", "www.dev.hosting-101.site"]
+  enabled         = true
+  is_ipv6_enabled = false
+  price_class     = "PriceClass_100"
+  web_acl_id      = aws_wafv2_web_acl.cloudfront.arn # Düz resource ile oluşturduğun WAFv2
 
   create_origin_access_control = true
   origin_access_control = {
@@ -57,12 +57,12 @@ module "cloudfront" {
   }
 
   default_cache_behavior = {
-    target_origin_id       = "alb"
-    viewer_protocol_policy = "redirect-to-https"
-    allowed_methods        = ["GET", "HEAD", "OPTIONS", "PUT", "POST", "PATCH", "DELETE"]
-    cached_methods         = ["GET", "HEAD"]
-    use_forwarded_values   = false
-    cache_policy_id        = "4135ea2d-6df8-44a3-9df3-4b5a84be39ad" # CachingDisabled (dinamik WP)
+    target_origin_id         = "alb"
+    viewer_protocol_policy   = "redirect-to-https"
+    allowed_methods          = ["GET", "HEAD", "OPTIONS", "PUT", "POST", "PATCH", "DELETE"]
+    cached_methods           = ["GET", "HEAD"]
+    use_forwarded_values     = false
+    cache_policy_id          = "4135ea2d-6df8-44a3-9df3-4b5a84be39ad" # CachingDisabled (dinamik WP)
     origin_request_policy_id = "216adef6-5c7f-47e4-b989-5492eafa07d3" # AllViewer
   }
 
@@ -79,7 +79,7 @@ module "cloudfront" {
   ]
 
   viewer_certificate = {
-    acm_certificate_arn = module.acm.acm_certificate_arn
+    acm_certificate_arn      = module.acm.acm_certificate_arn
     ssl_support_method       = "sni-only"
     minimum_protocol_version = "TLSv1.2_2021"
   }

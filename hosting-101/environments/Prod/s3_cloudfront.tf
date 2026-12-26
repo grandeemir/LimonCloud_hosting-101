@@ -3,11 +3,11 @@ resource "random_id" "s3_bucket_suffix" {
 }
 
 module "waf" {
-  source = "../../modules/waf"
-  environment = var.environment
+  source       = "../../modules/waf"
+  environment  = var.environment
   project_name = var.project_name
-  tags = local.common_tags
-  rate_limit = 2000 # 5 dakikada IP başına maksimum istek sayısı
+  tags         = local.common_tags
+  rate_limit   = 2000 # 5 dakikada IP başına maksimum istek sayısı
 }
 
 module "media_s3" {
@@ -20,7 +20,7 @@ module "media_s3" {
   block_public_policy     = true
   ignore_public_acls      = true
   restrict_public_buckets = true
-  force_destroy            = true
+  force_destroy           = true
 
   versioning = { enabled = true }
 }

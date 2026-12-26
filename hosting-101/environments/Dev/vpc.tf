@@ -6,9 +6,9 @@ module "vpc" {
   cidr = "10.0.0.0/20"
 
   azs              = ["us-east-1a", "us-east-1b"]
-  public_subnets   = ["10.0.1.0/24", "10.0.2.0/24"]     # ALB ve NAT Gateway
-  private_subnets  = ["10.0.11.0/24", "10.0.12.0/24"]   # ECS Fargate ve EFS
-  database_subnets = ["10.0.13.0/24", "10.0.14.0/24"]   # RDS MariaDB ve ElastiCache
+  public_subnets   = ["10.0.1.0/24", "10.0.2.0/24"]   # ALB ve NAT Gateway
+  private_subnets  = ["10.0.11.0/24", "10.0.12.0/24"] # ECS Fargate ve EFS
+  database_subnets = ["10.0.13.0/24", "10.0.14.0/24"] # RDS MariaDB ve ElastiCache
 
   # RDS için DB Subnet Group otomatik oluşur
   create_database_subnet_group = true

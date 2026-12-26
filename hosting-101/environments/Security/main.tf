@@ -3,7 +3,7 @@ resource "random_id" "config_bucket_suffix" {
 }
 
 module "security_monitoring" {
-  source = "../../modules/security-monitoring"
+  source            = "../../modules/security-monitoring"
   enable_cloudtrail = var.enable_cloudtrail
 
   name                             = "org-security"

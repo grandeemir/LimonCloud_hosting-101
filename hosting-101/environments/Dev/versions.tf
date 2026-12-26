@@ -9,11 +9,11 @@ terraform {
   }
 
   backend "s3" {
-    bucket         = "hosting-101-terraform-state-3ef90e3f"
-    key            = "hosting-101/environments/Dev/terraform.tfstate"
-    region         = "us-east-1"
-    use_lockfile   = true
-    encrypt        = true
-    profile        = "dev"
-}
+    bucket       = "hosting-101-terraform-state-3ef90e3f"
+    key          = "hosting-101/environments/Dev/terraform.tfstate"
+    region       = "us-east-1"
+    use_lockfile = true
+    encrypt      = true
+    profile      = "dev"
+  }
 }

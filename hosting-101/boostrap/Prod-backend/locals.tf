@@ -1,6 +1,6 @@
 resource "random_id" "bucket_suffix" {
-   byte_length = 4
- }
+  byte_length = 4
+}
 
 locals {
   bucket_name = "${var.project_name}-terraform-state-${random_id.bucket_suffix.hex}"
