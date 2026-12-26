@@ -24,3 +24,12 @@ module "efs" {
     }
   }
 }
+
+module "ecs_fargate" {
+  source = "../../modules/ecs_fargate"
+
+  project_name = var.project_name
+  environment  = var.environment
+  tags         = var.tags
+
+}

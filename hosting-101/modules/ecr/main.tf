@@ -14,7 +14,7 @@ resource "aws_ecr_repository" "wordpress" {
     encryption_type = "AES256"
   }
 
-  tags = local.tags
+  tags = var.tags
 }
 
 # Eski imajların birikip maliyet oluşturmaması için son 5 imajı tut
@@ -37,9 +37,4 @@ resource "aws_ecr_lifecycle_policy" "wordpress" {
       }
     ]
   })
-}
-
-output "ecr_repository_url" {
-  description = "WordPress ECR repository URL"
-  value       = aws_ecr_repository.wordpress.repository_url
 }

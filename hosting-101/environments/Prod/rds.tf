@@ -21,7 +21,7 @@ module "rds" {
   # Şifreyi otomatik olarak AWS Secrets Manager'da oluşturur ve yönetir
   manage_master_user_password = true
 
-  multi_az               = false
+  multi_az               = true
   skip_final_snapshot    = true
   db_subnet_group_name   = module.vpc.database_subnet_group_name
   vpc_security_group_ids = [module.rds_sg.security_group_id]

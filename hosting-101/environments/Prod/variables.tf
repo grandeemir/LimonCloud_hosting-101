@@ -4,7 +4,6 @@ variable "project_name" {
 }
 
 variable "environment" {
-
   type    = string
   default = "prod"
 }
@@ -33,4 +32,22 @@ variable "tags" {
     Environment = "prod"
     ManagedBy   = "Terraform"
   }
+}
+
+variable "aws_region" {
+  type    = string
+  default = "us-east-1"
+}
+
+variable "aws_profile" {
+  type    = string
+}
+
+variable "aws_management_region" {
+  type    = string
+  default = "us-east-1"
+}
+
+variable "aws_management_profile" {
+  type    = string
 }

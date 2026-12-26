@@ -4,7 +4,7 @@
 resource "aws_cloudwatch_log_group" "wordpress" {
   name              = "/ecs/${var.project_name}-${var.environment}-wordpress"
   retention_in_days = 14
-  tags              = local.tags
+  tags              = var.tags
 }
 
 # -----------------------------------------------------------------------------
@@ -25,7 +25,7 @@ data "aws_iam_policy_document" "ecs_task_assume" {
 resource "aws_iam_role" "ecs_task_execution" {
   name               = "${var.project_name}-${var.environment}-ecs-exec-role"
   assume_role_policy = data.aws_iam_policy_document.ecs_task_assume.json
-  tags               = local.tags
+  tags               = var.tags
 }
 
 resource "aws_iam_role_policy_attachment" "ecs_task_execution" {
@@ -101,8 +101,8 @@ resource "aws_ecs_task_definition" "wordpress" {
         { name = "DB_USER", value = "wpadmin" },
         { name = "DB_SSL", value = "true" },
         { name = "DB_SSL_CA", value = "/etc/ssl/certs/rds-global-bundle.pem" },
-        { name = "WP_HOME", value = "https://app.hosting-101.site" },
-        { name = "WP_SITEURL", value = "https://app.hosting-101.site" },
+        { name = "WP_HOME", value = "https://hosting-101.site" },
+        { name = "WP_SITEURL", value = "https://hosting-101.site" },
         { name = "WP_ENV", value = "production" },
         { name = "WP_CACHE", value = "true" },
         { name = "MEMCACHED_HOST", value = aws_elasticache_cluster.memcached.configuration_endpoint },
@@ -127,7 +127,7 @@ resource "aws_ecs_task_definition" "wordpress" {
     }
   ])
 
-  tags = local.tags
+  tags = var.tags
 }
 
 # -----------------------------------------------------------------------------
@@ -141,7 +141,7 @@ resource "aws_ecs_cluster" "this" {
     value = "enabled"
   }
 
-  tags = local.tags
+  tags = var.tags
 }
 
 resource "aws_ecs_service" "wordpress" {
@@ -169,14 +169,14 @@ resource "aws_ecs_service" "wordpress" {
     container_port   = 8080
   }
 
-  tags = local.tags
+  tags = var.tags
 }
 
 resource "aws_appautoscaling_target" "ecs" {
   max_capacity = 6
   min_capacity = 2
   # Kendi cluster kaynağının .name değerini kullan (veya doğrudan "limoncloud-hosting-101-prod-cluster")
-  resource_id        = "service/${aws_ecs_cluster.main.name}/${aws_ecs_service.wordpress.name}"
+  resource_id        = "service/${aws_ecs_cluster.this.name}/${aws_ecs_service.wordpress.name}"
   scalable_dimension = "ecs:service:DesiredCount"
   service_namespace  = "ecs"
 

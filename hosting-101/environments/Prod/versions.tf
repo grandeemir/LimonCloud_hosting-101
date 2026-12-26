@@ -8,6 +8,11 @@ terraform {
     }
   }
   backend "s3" {
-    bucket         = "limoncloud-terraform-state"
-    key            = "hosting-101/environments
+    bucket         = "limoncloud-hosting-101-prod-terraform-state-e137c97b"
+    key            = "hosting-101/prod/terraform.tfstate"
+    region         = "us-east-1"
+    profile        = "prod"
+    encrypt        = true
+    use_lockfile     = true
+}
 }
