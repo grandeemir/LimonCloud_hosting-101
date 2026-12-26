@@ -25,7 +25,7 @@ data "aws_iam_policy_document" "github_actions_assume" {
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:grandeemir/LimonCloud_hosting-101:ref:refs/heads/main"]
+      values   = ["repo:grandeemir@194475869/LimonCloud_hosting-101@1507699164:ref:refs/heads/main"]
     }
   }
 }
@@ -53,7 +53,9 @@ resource "aws_iam_role_policy" "github_actions_deploy" {
         Effect = "Allow"
         Action = [
           "ecr:BatchCheckLayerAvailability",
+          "ecr:BatchGetImage",
           "ecr:CompleteLayerUpload",
+          "ecr:GetDownloadUrlForLayer",
           "ecr:InitiateLayerUpload",
           "ecr:PutImage",
           "ecr:UploadLayerPart"

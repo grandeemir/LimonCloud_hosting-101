@@ -98,3 +98,13 @@ variable "cpu_target_value" {
   type    = number
   default = 65
 }
+
+variable "cpu" {
+  type    = string
+  default = "512"
+}
+
+variable "memory" {
+  type    = string
+  default = "1024"
+}

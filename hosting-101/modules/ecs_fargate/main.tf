@@ -56,8 +56,8 @@ resource "aws_ecs_task_definition" "wordpress" {
   family                   = "${var.project_name}-${var.environment}-wordpress"
   requires_compatibilities = ["FARGATE"]
   network_mode             = "awsvpc"
-  cpu                      = "512"
-  memory                   = "1024"
+  cpu                      = var.cpu
+  memory                   = var.memory
   execution_role_arn       = aws_iam_role.ecs_task_execution.arn
 
   volume {

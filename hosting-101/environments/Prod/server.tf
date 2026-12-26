@@ -22,6 +22,8 @@ module "ecs" {
   min_capacity     = 2
   max_capacity     = 6
   cpu_target_value = 65
+  cpu              = "512"
+  memory           = "1024"
 }
 
 module "ecr" {
