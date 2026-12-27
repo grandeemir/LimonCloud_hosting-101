@@ -1,3 +1,6 @@
+data "aws_caller_identity" "current" {}
+data "aws_region" "current" {}
+
 resource "random_id" "config_bucket_suffix" {
   byte_length = 4
 }
@@ -18,6 +21,14 @@ module "security_monitoring" {
   guardduty_auto_enable_organization_members = "ALL"
   security_hub_auto_enable_organization      = true
   config_s3_key_prefix                       = null
+  dev_account_id                             = var.dev_account_id
+  dev_account_email                          = var.dev_account_email
+  log_archive_account_id                     = var.log_archive_account_id
+  log_archive_account_email                  = var.log_archive_account_email
+  prod_account_id                            = var.prod_account_id
+  prod_account_email                         = var.prod_account_email
+  management_account_id                      = var.management_account_id
+  management_account_email                   = var.management_account_email
 
   tags = local.tags
 }
@@ -30,29 +41,3 @@ module "security_alerting" {
 
   tags = local.tags
 }
-
-resource "aws_securityhub_member" "dev" {
-  account_id = var.dev_account_id
-  email      = var.dev_account_email
-  invite     = false
-}
-
-resource "aws_securityhub_member" "log_archive" {
-  account_id = var.log_archive_account_id
-  email      = var.log_archive_account_email
-  invite     = false
-}
-
-resource "aws_securityhub_member" "prod" {
-  account_id = var.prod_account_id
-  email      = var.prod_account_email
-  invite     = false
-}
-
-resource "aws_securityhub_member" "management" {
-  account_id = var.management_account_id
-  email      = var.management_account_email
-  invite     = false
-}
-
-data "aws_caller_identity" "current" {}

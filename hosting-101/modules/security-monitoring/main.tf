@@ -1,3 +1,4 @@
+data "aws_caller_identity" "current" {}
 data "aws_region" "current" {}
 data "aws_partition" "current" {}
 
@@ -128,7 +129,7 @@ resource "aws_config_configuration_recorder" "this" {
   count = var.enable_config ? 1 : 0
 
   name     = "${var.name}-recorder"
-  role_arn = aws_iam_role.config[0].arn
+  role_arn = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/aws-service-role/config.amazonaws.com/AWSServiceRoleForConfig"
 
   recording_group {
     all_supported                 = true
@@ -195,3 +196,34 @@ resource "aws_cloudtrail" "organization" {
     Name = var.cloudtrail_name
   })
 }
+
+
+resource "aws_securityhub_member" "dev" {
+  account_id = var.dev_account_id
+  email      = var.dev_account_email
+  invite     = false
+}
+
+resource "aws_securityhub_member" "log_archive" {
+  account_id = var.log_archive_account_id
+  email      = var.log_archive_account_email
+  invite     = false
+}
+
+resource "aws_securityhub_member" "prod" {
+  account_id = var.prod_account_id
+  email      = var.prod_account_email
+  invite     = false
+}
+
+resource "aws_securityhub_member" "management" {
+  account_id = var.management_account_id
+  email      = var.management_account_email
+  invite     = false
+}
+
+resource "aws_ssm_service_setting" "block_public_sharing" {
+  setting_id    = "arn:aws:ssm:${data.aws_region.current.id}:${data.aws_caller_identity.current.account_id}:servicesetting/ssm/documents/console/public-sharing-permission"
+  setting_value = "Disable"
+}
+

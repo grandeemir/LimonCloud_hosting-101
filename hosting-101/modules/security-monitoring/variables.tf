@@ -130,3 +130,43 @@ variable "cloudtrail_kms_key_arn" {
   type        = string
   default     = null
 }
+
+variable "dev_account_id" {
+  description = "AWS account ID for the Dev account."
+  type        = string
+}
+
+variable "dev_account_email" {
+  description = "Email address for the Dev account."
+  type        = string
+}
+
+variable "log_archive_account_id" {
+  description = "AWS account ID for the Log Archive account."
+  type        = string
+}
+
+variable "log_archive_account_email" {
+  description = "Email address for the Log Archive account."
+  type        = string
+}
+
+variable "prod_account_id" {
+  description = "AWS account ID for the Prod account."
+  type        = string
+}
+
+variable "prod_account_email" {
+  description = "Email address for the Prod account."
+  type        = string
+}
+
+variable "management_account_id" {
+  description = "AWS account ID for the Management account."
+  type        = string
+}
+
+variable "management_account_email" {
+  description = "Email address for the Management account."
+  type        = string
+}
